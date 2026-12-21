@@ -1,18 +1,7 @@
 # Yoshraw1
 
 -- YOSH HUB V3
--- Studio-only fishing simulator controller
-
--- GAME DETECTION
-local targetPlaceId = 95488679337461
-
-if game.PlaceId ~= targetPlaceId then
-    warn("Game tidak didukung!")
-    return
-end
-
-print("Game cocok!")
-
+-- INDO CAMP fisher
 -- SERVICES
 local Players = game:GetService("Players")
 local player = Players.LocalPlayer

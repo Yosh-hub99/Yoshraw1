@@ -18,6 +18,31 @@ local Players = game:GetService("Players")
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
 
+-- WOODEN ROD DETECTION
+local function checkRod()
+    local character = player.Character
+    if not character then return end
+
+    local rod = character:FindFirstChild("Wooden Rod")
+
+    if rod and rod:IsA("Tool") then
+        print("Wooden Rod detected!")
+        return true
+    end
+
+    print("Waiting for Wooden Rod...")
+    return false
+end
+
+player.CharacterAdded:Connect(function()
+    task.wait(1)
+    checkRod()
+end)
+
+if player.Character then
+    checkRod()
+end
+
 -- SETTINGS
 local Settings = {
     Cast = true,
